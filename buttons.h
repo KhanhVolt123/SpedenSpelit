@@ -35,4 +35,3 @@ int getButtonState(int buttonIndex);
 // Intoduce PCINT2_vect Interrupt SeRvice (ISR) function for Pin Change Interrupt.
 ISR(PCINT2_vect); 
 #endif;
-

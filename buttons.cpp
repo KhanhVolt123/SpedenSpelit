@@ -1,28 +1,27 @@
-
 #include "buttons.h"
-volatile byte first_buttonpressed = 0; //stores the value of first button
-volatile byte second_buttonpressed = 0; //stores the value of second button
-volatile byte third_buttonpressed = 0; //stores the value of third button
-volatile byte fourth_buttonpressed  = 0; //stores the value of fourth button
-volatile byte buttonstatus = 0; //stores the current button status
+volatile byte first_buttonpressed = 0; 
+volatile byte second_buttonpressed = 0; 
+volatile byte third_buttonpressed = 0; 
+volatile byte fourth_buttonpressed  = 0; 
+volatile byte buttonstatus = 0; 
 
-byte buttonpin[]={2,3,4,5}; //stores pin number of the buttons
-int buttonstate[4]= {HIGH,HIGH,HIGH,HIGH}; //sets all initial states of all the buttons to HIGH
-int lastButtonState[4] = {HIGH,HIGH,HIGH,HIGH}; //sets all the initial previou state of all the buttons to HIGH               
-unsigned long lastDebounceTime[4] = {0,0,0,0}; // Sets the initial debounce time of all four buttons to 0
+byte buttonpin[]={2,3,4,5}; 
+int buttonState[4]= {HIGH,HIGH,HIGH,HIGH}; //sets all initial states of all the buttons to HIGH
+int lastButtonState[4] = {HIGH,HIGH,HIGH,HIGH};              
+unsigned long lastDebounceTime[4] = {0,0,0,0}; 
 unsigned long debounceDelay = 50; // debounce time 50ms, waits for button state to stabilize before accepting the change
 void initButtonsAndButtonInterrupts(void){
 
   // See requirements for this function from buttons.h
-  pinMode(2,INPUT_PULLUP); //sets pin 2 as input with internal pull up resistor
-  pinMode(3,INPUT_PULLUP); //sets pin 3 as input with internal pull up resistor
-  pinMode(4,INPUT_PULLUP); //sets pin 4 as input with internal pull up resistor
-  pinMode(5,INPUT_PULLUP); //sets pin 5 as input with internal pull up resistor
+  pinMode(2,INPUT_PULLUP); 
+  pinMode(3,INPUT_PULLUP); 
+  pinMode(4,INPUT_PULLUP); 
+  pinMode(5,INPUT_PULLUP); 
 
   PCICR |= (1 << PCIE2); // enables set pin-change interrupt for Pins 0-7 on PORT D
 
-  PCMSK2 |= (1 << PCINT18); //sets mask to look for PCINT18(PD2)
-  PCMSK2 |= (1 << PCINT19); //sets mask to look for PCINT19(PD3)
+  PCMSK2 |= (1 << PCINT19); //sets mask to look for PCINT18(PD2)
+  PCMSK2 |= (1 << PCINT18); //sets mask to look for PCINT19(PD3)
   PCMSK2 |= (1 << PCINT20); //sets mask to look for PCINT20(PD4)
   PCMSK2 |= (1 << PCINT21); //sets mask to look for PCINT21(PD5) 
 }
@@ -35,10 +34,10 @@ ISR(PCINT2_vect) {
 	 and for pin 6 for start Game push button.
    */
   buttonstatus = PIND;
-  first_buttonpressed  = (buttonstatus & (1 << PD2)) == 0; // checks if D2 is pressed LOW means button pressed
-  second_buttonpressed   = (buttonstatus & (1 << PD3)) == 0; // checks if D3 is pressed LOW means button pressed
-  third_buttonpressed = (buttonstatus & (1 << PD4)) == 0; // checks if D4 is pressed LOW means button pressed
-  fourth_buttonpressed = (buttonstatus & (1 << PD5)) == 0; // checks if D5 is pressed LOW means button pressed
+  first_buttonpressed  = (buttonstatus & (1 << PD2)) == 0; // checks if D2 is pressed 
+  second_buttonpressed   = (buttonstatus & (1 << PD3)) == 0; // checks if D3 is pressed 
+  third_buttonpressed = (buttonstatus & (1 << PD4)) == 0; // checks if D4 is pressed 
+  fourth_buttonpressed = (buttonstatus & (1 << PD5)) == 0; // checks if D5 is pressed 
 }
 void debounce(void){
   for(int i = 0;i < 4;i++) {
